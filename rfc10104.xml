@@ -1,24 +1,23 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
+
 <!DOCTYPE rfc [
   <!ENTITY nbsp    "&#160;">
   <!ENTITY zwsp   "&#8203;">
   <!ENTITY nbhy   "&#8209;">
   <!ENTITY wj     "&#8288;">
 ]>
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="std" ipr="trust200902" updates="7296" docName="draft-ietf-ipsecme-ikev2-downgrade-prevention-08" obsoletes="" submissionType="IETF" xml:lang="en" tocInclude="true" symRefs="true" sortRefs="false" version="3">
-  <!-- xml2rfc v2v3 conversion 3.34.0 -->
-  <?xml-stylesheet type='text/xsl' href='rfc2629.xslt' ?>
+
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="std" ipr="trust200902" updates="7296" docName="draft-ietf-ipsecme-ikev2-downgrade-prevention-08" number="10104" obsoletes="" submissionType="IETF" xml:lang="en" tocInclude="true" symRefs="true" sortRefs="false" version="3" consensus="true">
 
 <front>
     <title abbrev="Downgrade Prevention for IKEv2">Downgrade Prevention for the Internet Key Exchange Protocol Version 2 (IKEv2)</title>
-    <seriesInfo name="Internet-Draft" value="draft-ietf-ipsecme-ikev2-downgrade-prevention-08"/>
+    <seriesInfo name="RFC" value="10104"/>
     <author initials="V." surname="Smyslov" fullname="Valery Smyslov">
       <organization>ELVIS-PLUS</organization>
       <address>
         <postal>
-          <country>RU</country>
+          <country>Russian Federation</country>
         </postal>
-        <phone/>
         <email>svan@elvis.ru</email>
       </address>
     </author>
@@ -26,16 +25,18 @@
       <organization>Cloudflare</organization>
       <address>
         <postal>
-          <country>US</country>
+          <country>United States of America</country>
         </postal>
-        <phone/>
         <email>chrispatton+ietf@gmail.com</email>
       </address>
     </author>
-    <date/>
+    <date month="December" year="2026"/>
+    <area>SEC</area>
+    <workgroup>ipsecme</workgroup>
+
     <abstract>
       <t> This document specifies an extension to the Internet Key Exchange
-            protocol version 2 (IKEv2) in which the peers authenticate the full
+            Protocol Version 2 (IKEv2) in which the peers authenticate the full
             IKE_SA_INIT transcript. When both peers implement
             the extension and at least one relevant authentication credential is
             not compromised, this prevents certain downgrade attacks on IKEv2.
@@ -54,23 +55,26 @@
       </t>
       <t> This document updates <xref target="RFC7296" format="default"/> by modifying the way peers construct the data to be authenticated (that is, the sequence of bytes signed by each while constructing its IKE_AUTH message). Its goal is to prevent downgrade attacks on IKEv2.
       </t>
-      <t>(RFC EDITOR: Please remove this paragraph.) This document is being developed at
-            <eref target="https://github.com/smyslov/ikev2-downgrade-prevention"/>.
-      </t>
     </section>
     <section anchor="mustshouldmay" numbered="true" toc="default">
       <name>Terminology and Notation</name>
-      <t> The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT",
-            "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted
-            as described in BCP 14 <xref target="RFC2119" format="default"/> <xref target="RFC8174" format="default"/> when, and only when,
-            they appear in all capitals, as shown here.
-      </t>
+        <t>
+    The key words "<bcp14>MUST</bcp14>", "<bcp14>MUST NOT</bcp14>",
+    "<bcp14>REQUIRED</bcp14>", "<bcp14>SHALL</bcp14>", "<bcp14>SHALL NOT</bcp14>",
+    "<bcp14>SHOULD</bcp14>", "<bcp14>SHOULD NOT</bcp14>",
+    "<bcp14>RECOMMENDED</bcp14>", "<bcp14>NOT RECOMMENDED</bcp14>",
+    "<bcp14>MAY</bcp14>", and "<bcp14>OPTIONAL</bcp14>" in this document are to be
+    interpreted as described in BCP&nbsp;14 <xref target="RFC2119"/> <xref
+    target="RFC8174"/> when, and only when, they appear in all capitals, as
+    shown here.
+        </t>
+
       <t> It is assumed that readers are familiar with the IKEv2 protocol and notations defined in <xref target="RFC7296" format="default"/>.
       </t>
     </section>
     <section anchor="ikeauth" numbered="true" toc="default">
       <name>Authentication in IKEv2</name>
-      <t> The details of how authentication is performed in IKEv2 are defined in Section 2.15 of <xref target="RFC7296" format="default"/>.
+      <t> The details of how authentication is performed in IKEv2 are defined in <xref target="RFC7296" section="2.15"/>.
             Peers sign (or MAC) some blocks of data that consist of various parts of protocol data (see also <xref target="SIGMA" format="default"/> for the rationale). 
             The definition of these blocks of data is provided below for convenience.
       </t>
@@ -84,8 +88,7 @@
    NonceRPayload = PayloadHeader | NonceRData
    InitiatorIDPayload = PayloadHeader | RestOfInitIDPayload
    RestOfInitIDPayload = IDType | RESERVED | InitIDData
-   MACedIDForI = prf(SK_pi, RestOfInitIDPayload)
-              ]]></artwork>
+   MACedIDForI = prf(SK_pi, RestOfInitIDPayload)]]></artwork>
       <t>The responder's signed octets can be described as:
       </t>
       <artwork align="left" name="" type="" alt=""><![CDATA[
@@ -96,8 +99,7 @@
    NonceIPayload = PayloadHeader | NonceIData
    ResponderIDPayload = PayloadHeader | RestOfRespIDPayload
    RestOfRespIDPayload = IDType | RESERVED | RespIDData
-   MACedIDForR = prf(SK_pr, RestOfRespIDPayload)
-               ]]></artwork>
+   MACedIDForR = prf(SK_pr, RestOfRespIDPayload)]]></artwork>
       <t> In particular, the initiator, but not the responder, authenticates the IKE_SA_INIT request
             (RealMessage1) and the responder, but not the initiator, authenticates the IKE_SA_INIT response (RealMessage2).
             Thus, each side authenticates only the initial message it has sent and not the initial message it has received.
@@ -105,20 +107,20 @@
       <aside>
         <t> For the authentication calculations defined above, RealMessage1 and
                 RealMessage2 are the final accepted IKE_SA_INIT request and response. If one or more
-                prior IKE_SA_INIT exchanges were rejected and then restarted, for example due to COOKIE
-                or INVALID_KE_PAYLOAD, those messages of the rejected exchanges are not included in the
+                prior IKE_SA_INIT exchanges were rejected and then restarted (for example, due to COOKIE
+                or INVALID_KE_PAYLOAD), those messages of the rejected exchanges are not included in the
                 authenticated transcript.
         </t>
       </aside>
     </section>
     <section anchor="attack" numbered="true" toc="default">
-      <name>Downgrade Attacks Description</name>
+      <name>Description of Downgrade Attacks</name>
       <t> The way authentication is performed in IKEv2 allows at least two kinds of downgrade attacks.
 	    The first of these is a key-compromise impersonation (KCI) attack and requires
             a set of preconditions that are not common, but still plausible. In particular:
       </t>
       <ol>
-                <li>
+        <li>
           <t> The attacker must be on the path with the ability to intercept communications between
                 the peers and to modify their messages.</t>
         </li>
@@ -137,31 +139,29 @@
       </t>
       <t> In the case where the attacker knows the initiator's long-term authentication key, the attack can be mounted as follows:</t>
       <ol>
-                <li>
+        <li>
           <t> The initiator sends the IKE_SA_INIT request message with a list of proposed algorithms that includes
                 both "weak" and "strong" key exchange methods.</t>
           <artwork align="left" name="" type="" alt=""><![CDATA[
- original request     --> IKE_SA_INIT(SA(strong, weak), KE, Ni)
-                     ]]></artwork>
+ original request     --> IKE_SA_INIT(SA(strong, weak), KE, Ni)]]></artwork>
         </li>
         <li>
-          <t> The attacker intercepts this message and re-injects a modified message without "strong" key exchange methods.
+          <t> The attacker intercepts this message and reinjects a modified message without "strong" key exchange methods.
           </t>
           <artwork align="left" name="" type="" alt=""><![CDATA[
- modified request     --> IKE_SA_INIT(SA(weak), KE, Ni)
-                     ]]></artwork>
+	  modified request     --> IKE_SA_INIT(SA(weak), KE, Ni)]]></artwork>
+
           <t> Note that this may require an additional step for the attack to succeed if the initiator includes
-                a Key Exchange Data value for a "strong" key exchange method in the request. In this case the attacker intercepts
+                a Key Exchange Data value for a "strong" key exchange method in the request. In this case, the attacker intercepts
                 this message and responds with the INVALID_KE_PAYLOAD notification indicating that the initiator
                 must include a Key Exchange Data value for a "weak" key exchange method. Then this message is intercepted
-                and re-injected without "strong" key exchange methods.</t>
+                and reinjected without "strong" key exchange methods.</t>
         </li>
         <li>
           <t> The responder receives this message and selects one of the "weak" key exchange methods (since the message
                 does not include any "strong" ones), then it sends back a response message, which the attacker allows to pass through without modifications.</t>
           <artwork align="left" name="" type="" alt=""><![CDATA[
- response     <-- IKE_SA_INIT(SA(weak), KE, Nr)
-                 ]]></artwork>
+ response     <-- IKE_SA_INIT(SA(weak), KE, Nr)]]></artwork>
         </li>
         <li>
           <t> Since the attacker has seen both Key Exchange Data values and can break the selected "weak" key exchange method in real time,
@@ -173,45 +173,42 @@
                 including the "weak" key exchange method (since it is allowed by its policy), and starts the IKE_AUTH exchange. It computes the AUTH payload,
                 thus authenticating the IKE_SA_INIT request message it has sent.</t>
           <artwork align="left" name="" type="" alt=""><![CDATA[
- original request    --> IKE_AUTH(IDi, AUTH, SA, TSi, TSr)
-                 ]]></artwork>
+ original request    --> IKE_AUTH(IDi, AUTH, SA, TSi, TSr)]]></artwork>
         </li>
         <li>
-          <t> The attacker intercepts this message, decrypts it and modifies the AUTH payload so
+          <t> The attacker intercepts this message, decrypts it, and modifies the AUTH payload so
                 that it allegedly authenticates the IKE_SA_INIT request message that was modified and injected by the attacker. The attacker
                 is able to do this because it knows the session keys and either knows the initiator's long-term authentication key
                 or can break its authentication algorithm.</t>
           <artwork align="left" name="" type="" alt=""><![CDATA[
- modified request    --> IKE_AUTH(IDi, AUTH', SA, TSi, TSr)
-                 ]]></artwork>
+ modified request    --> IKE_AUTH(IDi, AUTH', SA, TSi, TSr)]]></artwork>
         </li>
         <li>
-          <t> The responder receives this message, verifies the AUTH payload and sends back the IKE_AUTH response message,
+          <t> The responder receives this message, verifies the AUTH payload, and sends back the IKE_AUTH response message,
                 which the attacker allows to pass through.</t>
           <artwork align="left" name="" type="" alt=""><![CDATA[
- response            <-- IKE_AUTH(IDr, AUTH, SA, TSi, TSr)
-                 ]]></artwork>
+ response            <-- IKE_AUTH(IDr, AUTH, SA, TSi, TSr)]]></artwork>
         </li>
         <li>
-          <t> At this point the peers have established a connection using the "weak" key exchange method.
+          <t> At this point, the peers have established a connection using the "weak" key exchange method.
                 Note that this is allowed by their security policies, but without the attacker's intervention they
                 would have used a more secure "strong" key exchange method. The attacker essentially forced
                 the peers to use a "weak" method that it is able to break, thus downgrading the security properties
                 of the connection so that it can read the peers' communication.</t>
         </li>
       </ol>
-      <t> A variant of this attack can be mounted if the attacker instead has the responder’s long-term authentication key.
-            In this case the attacker cannot change the set of algorithms from which the responder makes its choice, but still may be able to
+      <t> A variant of this attack can be mounted if the attacker instead has the responder's long-term authentication key.
+            In this case, the attacker cannot change the set of algorithms from which the responder makes its choice, but still may be able to
             force peers not to use some protocol extensions, in particular those that are initially proposed by the responder.
       </t>
-      <t> The second type of attack is an identity misbinding attack described in "Downgrade Resilience in Key-Exchange Protocols" (IEEE Security &amp; Privacy 2016) <xref target="DOWNGRADE" format="default"/>. The
-            attacker's goal is once again to eavesdrop on the communication between two peers, but unlike the KCI attack, it does
+      <t> The second type of attack is an identity misbinding attack as described in "Downgrade Resilience in Key-Exchange Protocols" (IEEE Security &amp; Privacy 2016) <xref target="DOWNGRADE" format="default"/>. The
+            attacker's goal is once again to eavesdrop on the communication between two peers, but -- unlike the KCI attack -- it does
             not need to compromise one of the peers. Instead, the attacker only needs to know the long-term authentication key of
             some party with whom one of the peers is configured to communicate.
       </t>
       <t> In particular, suppose the attacker wants to eavesdrop on communication between initiator I and responder R and
             has access to the long-term authentication key of a different initiator A. The attack works exactly the same way as the previous
-            one, with one exception: after decrypting I's IKE_AUTH request it modifies it by replacing I's identity IDi with A's identity IDa and authenticates the modified request
+            one, with one exception: after decrypting I's IKE_AUTH request, the attacker modifies it by replacing I's identity IDi with A's identity IDa and authenticates the modified request
             with A's long-term authentication key. At the end of the attack, initiator I will believe it has
             established a connection with responder R, but responder R will believe it has established a connection with initiator
 	        A (whose authentication key is known to the attacker). Nevertheless, the attacker will be able to passively read the encrypted
@@ -220,20 +217,20 @@
       <t> These attacks used to be less relevant when cryptographic algorithms were considered secure or insecure, 
             which encouraged peers to disable the insecure ones according to their security policy and not negotiate them. 
             The coexistence of old and new algorithms in the post-quantum (or any other) migration makes these attacks more relevant. 
-            With migration to quantum-resistant algorithms the KCI or identity misbinding attacks 
-            could be mounted on a hybrid Post-Quantum/Traditional (PQ/T) <xref target="RFC9370" format="default"/> or pure post-quantum key exchange; where an attacker able to break 
-            a traditional key exchange method (e.g. by means of a quantum computer) prevents peers from executing quantum-resistant key exchange method(s).
+            With migration to quantum-resistant algorithms, the KCI or identity misbinding attacks 
+            could be mounted on a hybrid Post-Quantum/Traditional (PQ/T) <xref target="RFC9370" format="default"/> or pure post-quantum key exchange, where an attacker able to break 
+            a traditional key exchange method (e.g., by means of a quantum computer) prevents peers from executing quantum-resistant key exchange method(s).
       </t>
     </section>
     <section anchor="solution" numbered="true" toc="default">
-      <name>Downgrade Attacks Prevention</name>
+      <name>Prevention of Downgrade Attacks</name>
       <t> This document defines an IKEv2 extension that detects attempts to mount the downgrade attacks described in
             <xref target="attack" format="default"/>. If both peers support this extension and
-            if at least one non-compromised authentication key is used by the peers in the protocol run then:
+            if at least one non-compromised authentication key is used by the peers in the protocol run, then:
       </t>
       <ul>
         <li>
-          <t> An attacker cannot fool any protocol participant that its peer does not support this extension without being detected.
+          <t> An attacker cannot fool any protocol participant into believing that its peer does not support this extension without being detected.
           </t>
         </li>
         <li>
@@ -244,36 +241,36 @@
       <t> If this extension is not supported by both peers, then the IKEv2 negotiation runs as defined in IKEv2 <xref target="RFC7296" format="default"/>.
       </t>
       <t> The idea is that both the IKE_SA_INIT request and the IKE_SA_INIT response messages must be directly authenticated
-            by both peers. Thus, if at least one non-compromised key is used in the IKE SA establishing, then any modification
+            by both peers. Thus, if at least one non-compromised key is used in establishing the IKE Security Association (SA), then any modification
             of the IKE_SA_INIT messages will be detected. For example, for the attacks described in <xref target="attack" format="default"/>,
-            it is necessary that the attacker forward the responder’s signed octets. Since the attacker is presumed to be incapable of forging 
-            a valid signature on behalf of the responder, an attempt by the attacker to remove the responder’s commitment to this extension 
+            it is necessary that the attacker forward the responder's signed octets. Since the attacker is presumed to be incapable of forging 
+            a valid signature on behalf of the responder, an attempt by the attacker to remove the responder's commitment to this extension 
             would invalidate the signature in the AUTH payload. Consequently, while an attacker could strip support for this extension from the initiator, 
             it could not do so from the responder.
       </t>
       <t> Thus, there is no separate downgrade detection procedure. Instead, the additional initial-exchange
             data (the IKE_SA_INIT message received by a peer) is included in the input to the IKEv2 authentication calculation. 
-            Since the pre-condition is that at least one of the long-term authentication keys is not compromised, then, in case of any modifications
+            Since the precondition is that at least one of the long-term authentication keys is not compromised, in case of any modifications
             to the initial messages, the peer verifying authentication data created using the non-compromised key will detect authentication failure.
             The peer is not expected to distinguish this failure from other authentication failures, 
             such as the use of an incorrect credential or a local configuration mismatch.
       </t>
       <t> In essence, the peers use this extension to confirm they have had the same
-            conversation, a property enjoyed by many recently developed authenticated key exchange protocols that may have other benefits beyond
-            downgrade protection, like TLS 1.3 <xref target="RFC8446" format="default"/>.
+            conversation, a property enjoyed by many recently developed authenticated key exchange protocols (such as TLS 1.3 <xref target="RFC9846" format="default"/>) that may have other benefits beyond
+            downgrade protection.
       </t>
     </section>
     <section anchor="protocol" numbered="true" toc="default">
       <name>Protocol Details</name>
       <t> An initiator supporting this extension includes a new status type notification IKE_SA_INIT_FULL_TRANSCRIPT_AUTH
             in the IKE_SA_INIT request message. The Notify Message Type for this notification
-            is 16447, Protocol ID and SPI Size are both set to 0 and the notification data is empty.
+            is 16447, Protocol ID and SPI Size are both set to 0, and the notification data is empty.
 			Future specifications may make use of the notification data of this notification.
 			Implementations compliant with this document <bcp14>MUST</bcp14> ignore the content
 			of the notification data in the received IKE_SA_INIT_FULL_TRANSCRIPT_AUTH notification if it is not empty.
       </t>
-      <t> If the responder supports this extension, then it also includes this notification in the response message
-            regardless of whether it was received in the request or not.
+      <t> If the responder supports this extension, then it also includes this notification in the response message,
+            regardless of whether or not it was received in the request.
       </t>
       <artwork align="left" name="" type="" alt=""><![CDATA[
 Initiator                       Responder
@@ -281,42 +278,40 @@ Initiator                       Responder
 HDR, SAi1, KEi, Ni,
 N(IKE_SA_INIT_FULL_TRANSCRIPT_AUTH)  --->
                               <---  HDR, SAr1, KEr, Nr, [CERTREQ,]
-                               N(IKE_SA_INIT_FULL_TRANSCRIPT_AUTH)
-            ]]></artwork>
+                               N(IKE_SA_INIT_FULL_TRANSCRIPT_AUTH)]]></artwork>
       <aside>
         <t> If an attacker removes this notification from either direction when
                 both peers implement the extension, the peers will compute different
-                authentication inputs and the exchange will fail during IKE_AUTH.
+                authentication inputs, and the exchange will fail during IKE_AUTH.
                 Thus, attempts to suppress the extension do not silently disable its
                 protection when both peers implement it.
         </t>
       </aside>
       <t> If a peer sent and received the IKE_SA_INIT_FULL_TRANSCRIPT_AUTH notification, then it uses the modified construction of the blocks of data
-            to be signed (or MAC'ed) compared to the definition from Section 2.15 of IKEv2 <xref target="RFC7296" format="default"/>:
+            to be signed (or MAC'ed) compared to the definition from <xref target="RFC7296" section="2.15"/>:
       </t>
       <artwork align="left" name="" type="" alt=""><![CDATA[
 InitiatorSignedOctets = ZeroPrefix | RealMessage2 
                         | RealMessage1 | NonceRData | MACedIDForI
 
-ResponderSignedOctets = ZeroPrefix | RealMessage1 
-                        | RealMessage2 | NonceIData | MACedIDForR
-            ]]></artwork>
-      <t> where RealMessage1, RealMessage2, NonceIData, NonceRData, MACedIDForI, and MACedIDForR are defined in Section 2.15 of IKEv2 <xref target="RFC7296" format="default"/>,
-				and ZeroPrefix is 8 octets of zero. ZeroPrefix serves a role of a domain separator making the new authentication blocks of data 
-				always different from authentication blocks of data defined in Section 2.15 of IKEv2 <xref target="RFC7296" format="default"/>, because in both RealMessage1 and RealMessage2 the first 8 octets 
-				constitute IKE Initiator's SPI that can never be zero.
+ResponderSignedOctets = ZeroPrefix | RealMessage1
+                        | RealMessage2 | NonceIData | MACedIDForR]]></artwork>
+      <t> where RealMessage1, RealMessage2, NonceIData, NonceRData, MACedIDForI, and MACedIDForR are defined in <xref target="RFC7296" section="2.15"/>,
+				and ZeroPrefix is 8 octets of zero. ZeroPrefix serves as a domain separator, making the new authentication blocks of data
+				always different from authentication blocks of data defined in <xref target="RFC7296" section="2.15"/>, because in both RealMessage1 and RealMessage2 the first 8 octets
+				constitute the IKE SA Initiator's Security Parameter Index (SPI), which can never be zero.
       </t>
     </section>
     <section anchor="interaction" numbered="true" toc="default">
-      <name>Interaction with other IKEv2 Extensions</name>
+      <name>Interaction with Other IKEv2 Extensions</name>
       <section anchor="ike_intermediate" numbered="true" toc="default">
         <name>Interaction with the IKE_INTERMEDIATE Exchange</name>
         <t> The Intermediate Exchange in the Internet Key Exchange Protocol Version 2 (IKEv2) <xref target="RFC9242" format="default"/> also modifies blocks of data to be signed (or MAC'ed).
-                This modification is described in Section 3.3.2 of <xref target="RFC9242" format="default"/> and can be
-                summarized as an addition of a new piece of data (IntAuth) to the end of the blocks of data from Section 2.15 of IKEv2 <xref target="RFC7296" format="default"/>.
+                This modification is described in <xref target="RFC9242" section="3.3.2"/> and can be
+                summarized as an addition of a new piece of data (IntAuth) to the end of the blocks of data from <xref target="RFC7296" section="2.15"/>.
                 If peers support the extension defined in this document, then they treat modified blocks of data to be signed (or MAC'ed)
-                defined in <xref target="protocol" format="default"/> as replacements for blocks of data defined in Section 2.15 of IKEv2 <xref target="RFC7296" format="default"/>,
-                so that in case of IKE_INTERMEDIATE the IntAuth is added to these modified blocks.
+                defined in <xref target="protocol" format="default"/> as replacements for blocks of data defined in <xref target="RFC7296" section="2.15"/>,
+                so that in case of an IKE_INTERMEDIATE exchange, the IntAuth is added to these modified blocks.
         </t>
         <aside>
           <t> Authentication of the IKE_INTERMEDIATE exchange includes messages sent in both directions,
@@ -325,23 +320,23 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
         </aside>
       </section>
       <section anchor="ike_resumption" numbered="true" toc="default">
-        <name>Interaction with the IKE Session Resumption</name>
-        <t>IKE Session Resumption <xref target="RFC5723" format="default"/> allows peers to quickly restore IKE SA upon a failure.
-                To be able to do it a security gateway provides a client with a session ticket that allows the gateway
+        <name>Interaction with IKE Session Resumption</name>
+        <t>IKE Session Resumption <xref target="RFC5723" format="default"/> allows peers to quickly restore an IKE SA upon a failure.
+                To do this, a security gateway provides a client with a session ticket that allows the gateway
                 to restore the IKE SA if this ticket is later presented by the client. IKE Session Resumption <xref target="RFC5723" format="default"/> contains
                 the list of IKE SA parameters marking each parameter as either "restored from the ticket" or 
                 "re-negotiated at the time of resumption".
         </t>
-        <t>The information of whether an implementation used the new authentication logic for old SA ought to be saved
-                in the ticket so that the implementation retrieve it from there and act the same way when doing resumption.
+        <t>Information about whether an implementation used the new authentication logic for the old SA ought to be saved
+                in the ticket so that the implementation can retrieve it from there and act the same way when doing resumption.
                 This means that in the IKE_SESSION_RESUME exchange peers do not send the IKE_SA_INIT_FULL_TRANSCRIPT_AUTH notification
                 and do not expect it in the received messages.
         </t>
         <aside>
-          <t>During IKE SA resumption no cryptographic algorithms are negotiated and peers do not use their long-term credentials for authentication,
+          <t>During IKE SA resumption, no cryptographic algorithms are negotiated, and peers do not use their long-term credentials for authentication,
                     which is based on session keys from the old SA. For this reason, the attack defined in <xref target="attack" format="default"/> cannot be directly mounted.
-                    However, authentication of the full transcript is good cryptographic practice and once implemented for the IKE_SA_INIT exchange,
-                    can easily be used for the IKE_SESSION_RESUME exchange as well.
+                    However, authentication of the full transcript is good cryptographic practice, and once implemented for the IKE_SA_INIT exchange,
+                    it can easily be used for the IKE_SESSION_RESUME exchange as well.
           </t>
         </aside>
       </section>
@@ -352,8 +347,8 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
             should provide a local policy to require successful negotiation of
             this extension and to abort the connection otherwise.
       </t>
-      <t>In case the state of this feature is changed (e.g., a host is upgraded or its configuration was changed), 
-            performing a full IKEv2 handshake, instead of IKE session resumption <xref target="RFC5723" format="default"/>, is <bcp14>RECOMMENDED</bcp14>.
+      <t>In case the state of this feature is changed (e.g., a host is upgraded or its configuration is changed), 
+            performing a full IKEv2 handshake, instead of IKE Session Resumption <xref target="RFC5723" format="default"/>, is <bcp14>RECOMMENDED</bcp14>.
       </t>
       <aside>
         <t> It is worth noting that when this mechanism detects a downgrade attempt, the resulting authentication
@@ -371,7 +366,7 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
       <aside>
         <t> This mechanism only detects tampering with the 
                 IKE_SA_INIT transcript. It does not change the transform-selection
-                rules for the responder. In particular, it does not by itself prove
+                rules for the responder. In particular, it (by itself) does not prove
                 that the strongest mutually supported cryptographic algorithms were
                 selected. That property depends on responder selection policy,
                 which remains governed by <xref target="RFC7296" format="default"/> and local configuration.
@@ -380,34 +375,34 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
       <t> As pointed out in <xref target="solution" format="default"/>, a critical condition for downgrade prevention to work is that at least 
             one non-compromised authentication key is used in the protocol run.
             This requires special considerations when both parties authenticate themselves using 
-            pre-shared keys (PSK). IKEv2 allows that each peer use its own PSK when computing the content
-            of the AUTH payload, so that each peer has two PSKs - one is used to create its AUTH payload
+            pre-shared keys (PSKs). IKEv2 allows each peer to use its own PSK when computing the content
+            of the AUTH payload, so that each peer has two PSKs: one is used to create its AUTH payload,
             and the other is used to verify the received AUTH payload. If these PSKs are different and an attacker
-            knows only one of them, then the aforementioned condition is satisfied and the downgrade
+            knows only one of them, then the aforementioned condition is satisfied, and the downgrade
             prevention mechanism works. This assumes that the distinct PSKs are selected and verified as
             peer- and direction-specific authentication credentials; merely configuring different PSK values
             without binding them to the corresponding peer identities is not sufficient for this condition.
       </t>
-      <t> However, if these PSKs are the same and this fact as well as the PSK value are known to the attacker,
-            then the attacker can forge both AUTH payloads and the downgrade prevention defined in this document is not possible. 
+      <t> However, if these PSKs are the same, and this fact as well as the PSK value are known to the attacker,
+            then the attacker can forge both AUTH payloads, and the downgrade prevention defined in this document is not possible. 
             Note also that if an attacker is a legitimate member of the group (the second type of attack described in 
-            <xref target="attack" format="default"/>), then in case of PSK authentication the attacker always knows 
-            both PSKs - its own and the responder's one. Thus, regardless whether they are equal or not,
+            <xref target="attack" format="default"/>), then in case of PSK authentication, the attacker always knows 
+            both PSKs -- its own and the responder's. Thus, regardless of whether or not they are equal,
             the downgrade prevention defined in this document is not possible.
       </t>
-      <t> In case of EAP authentication in IKEv2, as per <xref target="RFC7296" format="default"/>, the responder always signs its first IKE_AUTH message with the digital signature.
-            If the attacker cannot forge this signature then regardless of the EAP method used for authentication
+      <t> In case of Extensible Authentication Protocol (EAP) authentication in IKEv2, as per <xref target="RFC7296" format="default"/>, the responder always signs its first IKE_AUTH message with a digital signature.
+            If the attacker cannot forge this signature, then regardless of the EAP method used for authentication,
             the downgrade prevention works. Otherwise (and also in case of EAP-only authentication <xref target="RFC5998" format="default"/>), 
             whether downgrade prevention is possible depends on the ability of the attacker 
-            to break the EAP method used for authentication. In particular, for non-key-generating EAP methods 
-            the downgrade prevention is not possible, as well as for key-generating EAP methods if the attacker can
+            to break the EAP method used for authentication. In particular, downgrade prevention is not possible
+            for non-key-generating EAP methods or for key-generating EAP methods if the attacker can
             learn the resulting key.
       </t>
       <aside>
         <t> Note that if the attacker has the long-lived credentials of both the initiator and responder, including PSKs,
                 then a direct person-in-the-middle attack is possible, where it replaces each party's key exchange messages with its own. 
                 This attack is much simpler to execute than the downgrade attacks described in this document, 
-                since the attacker doesn't have to break a weak key exchange directly.
+                since the attacker does not have to break a weak key exchange directly.
         </t>
       </aside>
       <t> The attacks described in this document can be mitigated by disabling support for weak key
@@ -417,17 +412,19 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
       <t> The attacks can also be mitigated by mixing a pre-shared key into the session key calculation
             (note that this is different from the PSK authentication in IKEv2).
             An attacker that does not know this pre-shared key will be unable to decrypt even if it manages to
-            downgrade the key exchange. However, the use of a pre-shared key is negotiated as in "Mixing Preshared Keys in IKEv2" <xref target="RFC8784" format="default"/> or
-            "Mixing Preshared Keys in the IKE_INTERMEDIATE and CREATE_CHILD_SA Exchanges" <xref target="RFC9867" format="default"/>, and this negotiation is itself subject to downgrade attack.
+            downgrade the key exchange. However, the use of a pre-shared key is negotiated as described in Mixing Preshared Keys in IKEv2 <xref target="RFC8784" format="default"/> or
+           Mixing Preshared Keys in the
+   IKE_INTERMEDIATE and CREATE_CHILD_SA Exchanges <xref target="RFC9867" format="default"/>, and this negotiation is itself subject to downgrade attack.
             It is therefore necessary for each of the peers to mandate the use of a pre-shared key and abort the connection if negotiation fails.
       </t>
       <aside>
         <t> Note that mixing pre-shared keys into the exchange does not help if this key is one of the long-term credentials that has leaked.
         </t>
       </aside>
-      <t> It is necessary to avoid using the same key for different functionalities to thwart cross-protocol attacks. 
+      <t> To thwart cross-protocol attacks, it is necessary to avoid using the same key for different functionalities. 
       </t>
-      <t> IKEv2, as any protocol that allows signing oracles (signing data received from the network that can be created by an adversary),
+
+      <t> IKEv2, like any protocol that allows signing oracles (signing data received from the network that can be created by an adversary),
 			is subject to cross-protocol attacks, whereby the adversary uses the signed data in another protocol.
 			An active attacker controls the content of inbound messages and therefore the data signed by each peer during the authentication exchange.
 			In particular, the attacker can obtain a signature of a handshake transcript that includes a notification of its own choosing.
@@ -436,14 +433,29 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
     </section>
     <section anchor="iana" numbered="true" toc="default">
       <name>IANA Considerations</name>
-      <t>This document defines a new Notify Message Type in the "IKEv2 Notify Message Status Types" registry under
-			the "Internet Key Exchange Version 2 (IKEv2) Parameters" registry group:</t>
-      <artwork align="left" name="" type="" alt=""><![CDATA[
-16447       IKE_SA_INIT_FULL_TRANSCRIPT_AUTH
-                ]]></artwork>
+      <t>IANA has registered the following Notify Message Status Type in the "IKEv2 Notify Message Status Types" registry in
+      the "Internet Key Exchange Version 2 (IKEv2) Parameters" registry group:</t>
+<table align="left">
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Notify Message Status Type</th>
+      <th>Reference</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>16447</td>
+      <td>IKE_SA_INIT_FULL_TRANSCRIPT_AUTH</td>
+      <td>RFC 10104</td>
+    </tr>
+  </tbody>
+</table>
+
     </section>
   </middle>
   <back>
+
     <references>
       <name>References</name>
       <references>
@@ -456,25 +468,24 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
         <name>Informative References</name>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5723.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5998.xml"/>
-        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8446.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9846.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8784.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9242.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9370.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9867.xml"/>
-        <reference anchor="SIGMA">
+
+        <reference anchor="SIGMA" target="https://doi.org/10.1007/978-3-540-45146-4_24">
           <front>
-            <title>SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols</title>
+            <title>SIGMA: The 'SIGn-and-MAc' Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols</title>
             <author fullname="Hugo Krawczyk" initials="H." surname="Krawczyk">
               <organization/>
             </author>
             <date year="2003"/>
           </front>
-          <seriesInfo name="Lecture Notes in Computer Science" value="pp. 400-425"/>
           <seriesInfo name="DOI" value="10.1007/978-3-540-45146-4_24"/>
-          <seriesInfo name="ISBN" value="[&quot;9783540406747&quot;, &quot;9783540451464&quot;]"/>
-          <refcontent>Springer Berlin Heidelberg</refcontent>
+          <refcontent>Advances in Cryptology - CRYPTO 2003, Lecture Notes in Computer Science, vol. 2729, pp. 400-425</refcontent>
         </reference>
-        <reference anchor="DOWNGRADE" target="https://ia.cr/2016/072">
+        <reference anchor="DOWNGRADE" target="https://eprint.iacr.org/2016/072">
           <front>
             <title>Downgrade Resilience in Key-Exchange Protocols</title>
             <author fullname="Karthikeyan Bhargavan" initials="K." surname="Bhargavan">
@@ -486,28 +497,29 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
             <author fullname="Cédric Fournet" initials="C." surname="Fournet">
               <organization/>
             </author>
+            <author fullname="Matthew Green" initials="M." surname="Green">
+              <organization/>
+            </author>
             <author fullname="Markulf Kohlweiss" initials="M." surname="Kohlweiss">
               <organization/>
             </author>
             <author fullname="Santiago Zanella-Béguelin" initials="S." surname="Zanella-Béguelin">
               <organization/>
             </author>
-            <author fullname="Matthew Green" initials="M." surname="Green">
-              <organization/>
-            </author>
             <date month="January" year="2016"/>
           </front>
-          <seriesInfo name="Cryptology ePrint Archive" value="Paper 2016/072"/>
+          <refcontent>Cryptology ePrint Archive, Paper 2016/072</refcontent>
         </reference>
       </references>
     </references>
     <section anchor="ack" numbered="false" toc="default">
       <name>Acknowledgements</name>
       <t> Thanks to those who contributed to mailing list discussions that shaped this document.
-        Tero Kivinen suggested adding protocol diagrams for readability, Shubham Kumar discussed
-        applicability of downgrade prevention to IKE session resumption, Songbo Bu, Derrell Piper, and Tobias Brunner helped with crafting
-        the clear text. Special thanks to Yaroslav Rosomakho for pointing out to nuances concerned with PSK authentication in IKEv2.
+        <contact fullname="Tero Kivinen"/> suggested adding protocol diagrams for readability; <contact fullname="Shubham Kumar"/> discussed
+        applicability of downgrade prevention to IKE session resumption; <contact fullname="Songbo Bu"/>, <contact fullname="Derrell Piper"/>, and <contact fullname="Tobias Brunner"/> helped with crafting
+        the clear text. Special thanks to <contact fullname="Yaroslav Rosomakho"/> for pointing out nuances related to PSK authentication in IKEv2.
       </t>
     </section>
+
   </back>
 </rfc>
