@@ -177,7 +177,7 @@
         </li>
         <li>
           <t> The attacker intercepts this message, decrypts it, and modifies the AUTH payload so
-                that it allegedly authenticates the IKE_SA_INIT request message that was modified and injected by the attacker. The attacker
+                that the payload appears to authenticate the IKE_SA_INIT request message that was modified and injected by the attacker. The attacker
                 is able to do this because it knows the session keys and either knows the initiator's long-term authentication key
                 or can break its authentication algorithm.</t>
           <artwork align="left" name="" type="" alt=""><![CDATA[
