@@ -99,10 +99,11 @@ Table of Contents
 3.  Authentication in IKEv2
 
    The details of how authentication is performed in IKEv2 are defined
-   in Section 2.15 of [RFC7296].  Peers sign (or MAC) some blocks of
-   data that consist of various parts of protocol data (see also [SIGMA]
-   for the rationale).  The definition of these blocks of data is
-   provided below for convenience.
+   in Section 2.15 of [RFC7296].  Peers sign (or compute a Message
+   Authentication Code (MAC) over) some blocks of data that consist of
+   various parts of protocol data (see also [SIGMA] for the rationale).
+   The definition of these blocks of data is provided below for
+   convenience.
 
    The initiator's signed octets can be described as:
 
@@ -182,8 +183,8 @@ Table of Contents
        attacker intercepts this message and responds with the
        INVALID_KE_PAYLOAD notification indicating that the initiator
        must include a Key Exchange Data value for a "weak" key exchange
-       method.  Then this message is intercepted and reinjected without
-       "strong" key exchange methods.
+       method.  Then the initiator's new request is intercepted and
+       reinjected without "strong" key exchange methods.
 
    3.  The responder receives this message and selects one of the "weak"
        key exchange methods (since the message does not include any
@@ -206,7 +207,7 @@ Table of Contents
        original request    --> IKE_AUTH(IDi, AUTH, SA, TSi, TSr)
 
    6.  The attacker intercepts this message, decrypts it, and modifies
-       the AUTH payload so that it allegedly authenticates the
+       the AUTH payload so that the payload appears to authenticate the
        IKE_SA_INIT request message that was modified and injected by the
        attacker.  The attacker is able to do this because it knows the
        session keys and either knows the initiator's long-term
@@ -348,7 +349,7 @@ Table of Contents
 
    If a peer sent and received the IKE_SA_INIT_FULL_TRANSCRIPT_AUTH
    notification, then it uses the modified construction of the blocks of
-   data to be signed (or MAC'ed) compared to the definition from
+   data to be signed (or MACed) compared to the definition from
    Section 2.15 of [RFC7296]:
 
    InitiatorSignedOctets = ZeroPrefix | RealMessage2
@@ -372,11 +373,11 @@ Table of Contents
 
    The Intermediate Exchange in the Internet Key Exchange Protocol
    Version 2 (IKEv2) [RFC9242] also modifies blocks of data to be signed
-   (or MAC'ed).  This modification is described in Section 3.3.2 of
+   (or MACed).  This modification is described in Section 3.3.2 of
    [RFC9242] and can be summarized as an addition of a new piece of data
    (IntAuth) to the end of the blocks of data from Section 2.15 of
    [RFC7296].  If peers support the extension defined in this document,
-   then they treat modified blocks of data to be signed (or MAC'ed)
+   then they treat modified blocks of data to be signed (or MACed)
    defined in Section 6 as replacements for blocks of data defined in
    Section 2.15 of [RFC7296], so that in case of an IKE_INTERMEDIATE
    exchange, the IntAuth is added to these modified blocks.
@@ -524,8 +525,8 @@ Table of Contents
    peer during the authentication exchange.  In particular, the attacker
    can obtain a signature of a handshake transcript that includes a
    notification of its own choosing.  This potentially increases the
-   attack surface compared to IKEv2 on its own, in which each party only
-   signs the peer's nonce.
+   attack surface compared to IKEv2 (without this extension), in which
+   each party only signs the peer's nonce.
 
 10.  IANA Considerations
 
