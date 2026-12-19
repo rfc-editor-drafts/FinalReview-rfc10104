@@ -154,7 +154,7 @@
           <t> Note that this may require an additional step for the attack to succeed if the initiator includes
                 a Key Exchange Data value for a "strong" key exchange method in the request. In this case, the attacker intercepts
                 this message and responds with the INVALID_KE_PAYLOAD notification indicating that the initiator
-                must include a Key Exchange Data value for a "weak" key exchange method. Then this message is intercepted
+                must include a Key Exchange Data value for a "weak" key exchange method. Then the initiator's new request is intercepted
                 and reinjected without "strong" key exchange methods.</t>
         </li>
         <li>
