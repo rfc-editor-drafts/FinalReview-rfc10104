@@ -33,7 +33,12 @@
     <date month="December" year="2026"/>
     <area>SEC</area>
     <workgroup>ipsecme</workgroup>
-
+    <keyword>post-quantum</keyword>
+    <keyword>PQ</keyword>
+    <keyword>hybrid</keyword>
+    <keyword>transcript</keyword>
+    <keyword>authentication</keyword>
+	
     <abstract>
       <t> This document specifies an extension to the Internet Key Exchange
             Protocol Version 2 (IKEv2) in which the peers authenticate the full
