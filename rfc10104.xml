@@ -75,7 +75,7 @@
     <section anchor="ikeauth" numbered="true" toc="default">
       <name>Authentication in IKEv2</name>
       <t> The details of how authentication is performed in IKEv2 are defined in <xref target="RFC7296" section="2.15"/>.
-            Peers sign (or MAC) some blocks of data that consist of various parts of protocol data (see also <xref target="SIGMA" format="default"/> for the rationale). 
+            Peers sign (or compute a Message Authentication Code (MAC) over) some blocks of data that consist of various parts of protocol data (see also <xref target="SIGMA" format="default"/> for the rationale). 
             The definition of these blocks of data is provided below for convenience.
       </t>
       <t>The initiator's signed octets can be described as:
@@ -288,7 +288,7 @@ N(IKE_SA_INIT_FULL_TRANSCRIPT_AUTH)  --->
         </t>
       </aside>
       <t> If a peer sent and received the IKE_SA_INIT_FULL_TRANSCRIPT_AUTH notification, then it uses the modified construction of the blocks of data
-            to be signed (or MAC'ed) compared to the definition from <xref target="RFC7296" section="2.15"/>:
+            to be signed (or MACed) compared to the definition from <xref target="RFC7296" section="2.15"/>:
       </t>
       <artwork align="left" name="" type="" alt=""><![CDATA[
 InitiatorSignedOctets = ZeroPrefix | RealMessage2 
@@ -306,10 +306,10 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
       <name>Interaction with Other IKEv2 Extensions</name>
       <section anchor="ike_intermediate" numbered="true" toc="default">
         <name>Interaction with the IKE_INTERMEDIATE Exchange</name>
-        <t> The Intermediate Exchange in the Internet Key Exchange Protocol Version 2 (IKEv2) <xref target="RFC9242" format="default"/> also modifies blocks of data to be signed (or MAC'ed).
+        <t> The Intermediate Exchange in the Internet Key Exchange Protocol Version 2 (IKEv2) <xref target="RFC9242" format="default"/> also modifies blocks of data to be signed (or MACed).
                 This modification is described in <xref target="RFC9242" section="3.3.2"/> and can be
                 summarized as an addition of a new piece of data (IntAuth) to the end of the blocks of data from <xref target="RFC7296" section="2.15"/>.
-                If peers support the extension defined in this document, then they treat modified blocks of data to be signed (or MAC'ed)
+                If peers support the extension defined in this document, then they treat modified blocks of data to be signed (or MACed)
                 defined in <xref target="protocol" format="default"/> as replacements for blocks of data defined in <xref target="RFC7296" section="2.15"/>,
                 so that in case of an IKE_INTERMEDIATE exchange, the IntAuth is added to these modified blocks.
         </t>
