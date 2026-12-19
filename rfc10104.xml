@@ -428,7 +428,7 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
 			is subject to cross-protocol attacks, whereby the adversary uses the signed data in another protocol.
 			An active attacker controls the content of inbound messages and therefore the data signed by each peer during the authentication exchange.
 			In particular, the attacker can obtain a signature of a handshake transcript that includes a notification of its own choosing.
-			This potentially increases the attack surface compared to IKEv2 on its own, in which each party only signs the peer's nonce.
+			This potentially increases the attack surface compared to IKEv2 (without this extension), in which each party only signs the peer's nonce.
       </t>
     </section>
     <section anchor="iana" numbered="true" toc="default">
