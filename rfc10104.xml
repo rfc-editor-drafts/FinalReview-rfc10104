@@ -243,7 +243,7 @@
           </t>
         </li>
       </ul>
-      <t> If this extension is not supported by both peers, then the IKEv2 negotiation runs as defined in IKEv2 <xref target="RFC7296" format="default"/>.
+      <t> If either peer does not support this extension, the IKEv2 negotiation runs as defined in IKEv2 <xref target="RFC7296" format="default"/>.
       </t>
       <t> The idea is that both the IKE_SA_INIT request and the IKE_SA_INIT response messages must be directly authenticated
             by both peers. Thus, if at least one non-compromised key is used in establishing the IKE Security Association (SA), then any modification
