@@ -131,7 +131,7 @@
         </li>
         <li>
           <t> Security policies for both initiator and responder must include both "strong" and "weak" key exchange methods
-                <!-- (with some definition of "strong" and "weak") --> and the attacker must be able to break "weak" key exchange
+                and the attacker must be able to break "weak" key exchange
                 methods in real time.</t>
         </li>
         <li>
