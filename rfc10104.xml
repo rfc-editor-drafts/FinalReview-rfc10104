@@ -154,7 +154,7 @@
           <t> The attacker intercepts this message and reinjects a modified message without "strong" key exchange methods.
           </t>
           <artwork align="left" name="" type="" alt=""><![CDATA[
-	  modified request     --> IKE_SA_INIT(SA(weak), KE, Ni)]]></artwork>
+ modified request     --> IKE_SA_INIT(SA(weak), KE, Ni)]]></artwork>
 
           <t> Note that this may require an additional step for the attack to succeed if the initiator includes
                 a Key Exchange Data value for a "strong" key exchange method in the request. In this case, the attacker intercepts
