@@ -400,7 +400,7 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
             the downgrade prevention works. Otherwise (and also in case of EAP-only authentication <xref target="RFC5998" format="default"/>), 
             whether downgrade prevention is possible depends on the ability of the attacker 
             to break the EAP method used for authentication. In particular, downgrade prevention is not possible
-            for non-key-generating EAP methods or for key-generating EAP methods if the attacker can
+            for non-key-generating EAP methods, nor for key-generating EAP methods if the attacker can
             learn the resulting key.
       </t>
       <aside>
