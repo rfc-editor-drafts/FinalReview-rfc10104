@@ -175,7 +175,7 @@ Table of Contents
    2.  The attacker intercepts this message and reinjects a modified
        message without "strong" key exchange methods.
 
-                modified request     --> IKE_SA_INIT(SA(weak), KE, Ni)
+       modified request     --> IKE_SA_INIT(SA(weak), KE, Ni)
 
        Note that this may require an additional step for the attack to
        succeed if the initiator includes a Key Exchange Data value for a
@@ -285,8 +285,8 @@ Table of Contents
    *  An attacker cannot modify the IKE_SA_INIT messages without being
       detected.
 
-   If this extension is not supported by both peers, then the IKEv2
-   negotiation runs as defined in IKEv2 [RFC7296].
+   If either peer does not support this extension, the IKEv2 negotiation
+   runs as defined in IKEv2 [RFC7296].
 
    The idea is that both the IKE_SA_INIT request and the IKE_SA_INIT
    response messages must be directly authenticated by both peers.
@@ -465,8 +465,8 @@ Table of Contents
    However, if these PSKs are the same, and this fact as well as the PSK
    value are known to the attacker, then the attacker can forge both
    AUTH payloads, and the downgrade prevention defined in this document
-   is not possible.  Note also that if an attacker is a legitimate
-   member of the group (the second type of attack described in
+   is not possible.  Note also that if an attacker is a legitimate peer
+   of the responder (as in the identity misbinding attack described in
    Section 4), then in case of PSK authentication, the attacker always
    knows both PSKs -- its own and the responder's.  Thus, regardless of
    whether or not they are equal, the downgrade prevention defined in
@@ -481,7 +481,7 @@ Table of Contents
    prevention is possible depends on the ability of the attacker to
    break the EAP method used for authentication.  In particular,
    downgrade prevention is not possible for non-key-generating EAP
-   methods or for key-generating EAP methods if the attacker can learn
+   methods, nor for key-generating EAP methods if the attacker can learn
    the resulting key.
 
       |  Note that if the attacker has the long-lived credentials of
@@ -525,7 +525,7 @@ Table of Contents
    peer during the authentication exchange.  In particular, the attacker
    can obtain a signature of a handshake transcript that includes a
    notification of its own choosing.  This potentially increases the
-   attack surface compared to IKEv2 (without this extension), in which
+   attack surface compared to IKEv2 without this extension, in which
    each party only signs the peer's nonce.
 
 10.  IANA Considerations
