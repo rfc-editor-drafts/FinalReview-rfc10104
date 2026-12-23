@@ -390,7 +390,7 @@ ResponderSignedOctets = ZeroPrefix | RealMessage1
       </t>
       <t> However, if these PSKs are the same, and this fact as well as the PSK value are known to the attacker,
             then the attacker can forge both AUTH payloads, and the downgrade prevention defined in this document is not possible. 
-            Note also that if an attacker is a legitimate member of the group (the second type of attack described in 
+            Note also that if an attacker is a legitimate peer of the responder (as in the identity misbinding attack described in 
             <xref target="attack" format="default"/>), then in case of PSK authentication, the attacker always knows 
             both PSKs -- its own and the responder's. Thus, regardless of whether or not they are equal,
             the downgrade prevention defined in this document is not possible.
